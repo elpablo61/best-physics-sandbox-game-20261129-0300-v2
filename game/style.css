@@ -1,0 +1,175 @@
+/* Wreck Yard — Tumbleworks Physics Sandbox. Dark yard header, warm wood UI. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #1d2733;
+  color: #eef2f6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 16px;
+  background: #232f3d;
+  border-bottom: 3px solid #f5a623;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 240px; }
+.brand-mark {
+  font-size: 34px;
+  line-height: 1;
+  background: #b3402a;
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: #f5a623;
+}
+.brand p { margin: 2px 0 0; font-size: 12px; color: #aeb9c4; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 62px;
+  padding: 6px 4px 5px;
+  background: #31404f;
+  color: #eef2f6;
+  border: 2px solid #4a5a6a;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tool:hover { border-color: #f5a623; }
+.tool.active { background: #f5a623; color: #1d2733; border-color: #ffd23c; }
+.tool-icon { font-size: 20px; line-height: 1; }
+.tool-label { font-size: 12px; font-weight: 600; }
+.tool-key {
+  font-size: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  padding: 0 5px;
+}
+.tool.active .tool-key { background: rgba(0, 0, 0, 0.15); }
+.actions { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.action-btn {
+  padding: 9px 14px;
+  background: #31404f;
+  color: #eef2f6;
+  border: 2px solid #4a5a6a;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.action-btn:hover { border-color: #f5a623; }
+.stage { display: flex; gap: 12px; padding: 12px 16px; align-items: flex-start; }
+.canvas-wrap { position: relative; flex: 1 1 auto; min-width: 0; }
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  background: #a8d8f5;
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  background: rgba(29, 39, 51, 0.92);
+  border: 2px solid #f5a623;
+  color: #ffd23c;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 96px;
+  transform: translateX(-50%);
+  background: rgba(29, 39, 51, 0.92);
+  border: 2px solid #ffd23c;
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.banner.show { opacity: 1; }
+.hintbar {
+  margin-top: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: #dfe7ee;
+}
+.hintbar #fps { float: right; color: #8fd694; font-weight: 700; }
+.panel {
+  flex: 0 0 300px;
+  background: #232f3d;
+  border: 2px solid #4a5a6a;
+  border-radius: 12px;
+  padding: 14px;
+}
+.panel h2 { margin: 0 0 12px; font-size: 18px; color: #f5a623; }
+.challenge-card {
+  background: #31404f;
+  border: 2px solid #4a5a6a;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.challenge-card:hover { border-color: #f5a623; }
+.challenge-card.active { border-color: #ffd23c; background: #3a4a1e; }
+.challenge-card.done { border-color: #37b24d; }
+.challenge-head { display: flex; justify-content: space-between; align-items: baseline; }
+.challenge-title { font-weight: 800; font-size: 15px; }
+.challenge-stars { color: #ffd23c; letter-spacing: 2px; font-size: 15px; }
+.challenge-blurb { font-size: 13px; color: #c3ced8; margin-top: 4px; line-height: 1.4; }
+.challenge-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.challenge-btn {
+  padding: 9px 6px;
+  background: #31404f;
+  color: #eef2f6;
+  border: 2px solid #4a5a6a;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.challenge-btn:hover { border-color: #f5a623; }
+.challenge-btn.active { background: #f5a623; color: #1d2733; border-color: #ffd23c; }
+.stats { margin-top: 12px; font-size: 14px; font-weight: 700; color: #ffd23c; }
+.hint { font-size: 13px; line-height: 1.5; color: #ffe9a8; margin: 10px 0 0; }
+@media (max-width: 900px) {
+  .stage { flex-direction: column; }
+  .panel { flex-basis: auto; width: 100%; }
+}

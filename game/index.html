@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23161a22'/%3E%3Ctext x='8' y='12' font-size='11' text-anchor='middle' fill='%23f2c14e'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wreck Yard — Tumbleworks Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">🧱</div>
+    <div>
+      <h1>WRECK YARD</h1>
+      <p>Tumbleworks physics sandbox — build it, break it, rebuild it better</p>
+    </div>
+  </div>
+  <nav id="toolbar" class="toolbar" aria-label="Build tools"></nav>
+  <div class="actions">
+    <button id="btn-pause" class="action-btn">⏸ Pause</button>
+    <button id="btn-reset" class="action-btn">↺ Reset</button>
+    <button id="btn-clear" class="action-btn">🗑 Clear</button>
+    <button id="btn-sound" class="action-btn">🔊 Sound</button>
+  </div>
+</header>
+<main class="stage">
+  <div class="canvas-wrap">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <div id="toast" class="toast"></div>
+    <div id="banner" class="banner"></div>
+    <div class="hintbar">Drag beams to build • A / D or ← / → drive wheels • Click a bomb to blow it up • Space pause • R reset • C clear • M mute <span id="fps"></span></div>
+  </div>
+  <aside class="panel">
+    <h2>🏆 Yard Challenges</h2>
+    <div id="challenge-list"></div>
+    <div id="stats" class="stats">⭐ 0 / 9 • 🧱 0 parts • 💥 0 breaks</div>
+    <p id="challenge-hint" class="hint"></p>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
